@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const h=React.createElement,{useState,useEffect,useRef}=React,{topics,pages,questions,drawExam,finishExam,explanation,reviewAfterError}=Lesson;
-const title='Смеси', version='1.0.14';
+const title='Смеси', version='1.0.15';
 const modes=[['review','Повторение'],['sheet','Шпаргалка'],['test','Проверка']];
 const appURL=new URL('./',document.baseURI).href;
 const icons={menu:'M4 6h16M4 12h16M4 18h16',close:'m6 6 12 12M18 6 6 18',left:'m15 18-6-6 6-6',right:'m9 18 6-6-6-6',share:'M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9',download:'M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4',copy:'M8 8h12v12H8z M16 8V4H4v12h4',qr:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M21 14v3M14 21h3m4-4v4',plus:'M4 4h16v16H4z M12 8v8M8 12h8',check:'m5 12 4 4 10-10',toggle:'M7 6h10a6 6 0 0 1 0 12H7A6 6 0 0 1 7 6z M17 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',more:'M12 5h.01M12 12h.01M12 19h.01'};
