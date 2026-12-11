@@ -81,3 +81,156 @@ h3{font-size:1.125rem;line-height:1.28;}
 @media(max-width:350px){:root{--fig-col:76px;--fig-gap:10px;--lesson-gap:18px;}.tabs button{font-size:.8125rem;}.sub-tabs button{font-size:.875rem;}}
 @media(min-width:700px){:root{--fig-col:108px;--fig-gap:16px;}.figure svg{width:86px;}}
 @media(forced-colors:active){:root{--ink:#343434;--blue:#2c6ba7;--water:#d9eafb;--sand:#d6a43a;--earth:#805000;--metal:#858585;--paper:#fff;--salt:#fff;--magnet-red:#b2473b;}.figure,.wide-figure{background:#fff;forced-color-adjust:none;}.menu-trigger[aria-expanded="true"]{outline:1px solid ButtonText;}}
+
+/* 1.0.3: semantic typography and response hierarchy. */
+:root{--example-ink:#515151;--good:#12613e;--good-bg:#e1f3e9;--good-mark:#167449;--bad:#a02724;--bad-bg:#fce8e6;--bad-mark:#a82e29;--mark-ink:#fff;--fig-col:80px;--fig-gap:12px;--lesson-gap:20px;}
+@media(prefers-color-scheme:dark){:root{--example-ink:#bdbdbd;--good:#a0e9bd;--good-bg:#193b2b;--good-mark:#88d8b0;--bad:#ffc0ba;--bad-bg:#492b2b;--bad-mark:#ffa49e;--mark-ink:#202020;}}
+h1{font-size:1.375rem;line-height:1.18;font-weight:600;letter-spacing:-.025em;}
+h2{font-size:1.375rem;line-height:1.22;font-weight:700;letter-spacing:-.025em;}
+h3{font-size:1.125rem;line-height:1.25;font-weight:650;letter-spacing:-.015em;}
+.select-label{font-size:1rem;font-weight:600;line-height:1.3;}
+.lesson-item{grid-template-columns:var(--fig-col) minmax(0,1fr);gap:var(--fig-gap);}
+.lesson-item.formula,.lesson-item.wide{grid-template-columns:minmax(0,1fr);gap:6px;}
+.item-copy{gap:0;}
+.item-copy h3{margin-bottom:5px;}
+.item-copy>p:not(.example),.lesson-item.wide>p:not(.example),.lesson-item.formula>p:not(.example){font-size:1rem;line-height:1.4;font-weight:400;}
+.example{font-size:.875rem;line-height:1.4;font-weight:500;color:var(--example-ink);margin-top:7px;}
+.lesson-item.wide>.example,.lesson-item.formula>.example{margin-top:1px;}
+.figure{padding-top:3px;}
+.figure svg{width:72px;}
+.figure.figure-pair svg{width:100%;}
+/* Notes are shared rules, not a continuation of the preceding example. */
+.lesson-note{font-size:.9375rem;font-weight:500;line-height:1.45;background:var(--soft);padding:10px 12px;border-radius:10px;margin-top:0;}
+.sheet-section{padding:22px 0;}
+.sheet-section .lesson-page{gap:20px;}
+.sheet-section .lesson-page>h2{margin-bottom:2px;}
+.sheet-section h3.subheading{font-size:.9375rem;line-height:1.3;font-weight:600;letter-spacing:0;}
+.sheet-section.same-topic{padding-top:4px;}
+.check-section{gap:12px;margin-top:24px;padding-top:20px;}
+.check-section>h2{font-size:1.25rem;font-weight:650;}
+.question{font-size:1.0625rem;font-weight:600;line-height:1.4;}
+.option{min-height:48px;border:1px solid var(--control-line);font-size:1rem;line-height:1.35;}
+.option.correct,.option.incorrect{font-weight:600;box-shadow:inset 0 0 0 1px currentColor;}
+.option.correct{color:var(--good);background:var(--good-bg);border-color:var(--good);}
+.option.incorrect{color:var(--bad);background:var(--bad-bg);border-color:var(--bad);}
+.option.correct .option-indicator,.option.incorrect .option-indicator{width:24px;height:24px;border-radius:50%;color:var(--mark-ink);}
+.option.correct .option-indicator{background:var(--good-mark);}
+.option.incorrect .option-indicator{background:var(--bad-mark);}
+.option.correct .option-indicator svg,.option.incorrect .option-indicator svg{width:17px;height:17px;stroke-width:2.8;}
+/* Equal icon column in every state prevents answer text from moving. */
+.option-indicator{width:24px;}
+.feedback>p{font-size:1rem;font-weight:600;line-height:1.4;}
+.feedback>p.good{color:var(--good);}
+.feedback>p.bad{color:var(--bad);}
+.progress span{height:5px;}
+.score strong{font-size:2.5rem;font-weight:700;}
+.error-item h3{font-size:1rem;line-height:1.4;}
+.right-answer{color:var(--good);font-weight:600;}
+.wrong-answer{color:var(--bad);}
+@media(max-width:350px){:root{--fig-col:68px;--fig-gap:10px;--lesson-gap:18px;}.lesson-item{grid-template-columns:var(--fig-col) minmax(0,1fr);}.lesson-item.formula,.lesson-item.wide{grid-template-columns:minmax(0,1fr);}.figure svg{width:64px;}.figure.figure-pair svg{width:100%;}.select-label{font-size:.9375rem;}}
+@media(min-width:700px){:root{--fig-col:96px;--fig-gap:16px;}.figure svg{width:84px;}.figure.figure-pair svg{width:100%;}}
+@media(forced-colors:active){.option.correct,.option.incorrect{outline:2px solid ButtonText;outline-offset:-2px;box-shadow:none;}.option.correct .option-indicator,.option.incorrect .option-indicator{background:Canvas;color:CanvasText;border:1px solid CanvasText;}.lesson-note{background:Canvas;}}
+/* Selected workspace must remain perceptible in either color scheme. */
+.app-header>.tabs button.on{outline:1px solid #dedede;outline-offset:-1px;}
+@media(prefers-color-scheme:dark){.app-header>.tabs button.on{background:#505050;outline-color:#676767;}}
+@media(forced-colors:active){.app-header>.tabs button.on{outline:2px solid Highlight;}}
+
+/* Final rhythm: spacing expresses hierarchy, never section rules. */
+:root{--fig-col:88px;--fig-gap:12px;--lesson-gap:20px;--section-gap:32px;--cluster-gap:24px;--example-ink:#555;}
+@media(prefers-color-scheme:dark){:root{--example-ink:#c1c1c1;}}
+h1{font-size:1.375rem;line-height:1.25;font-weight:600;}
+h2{font-size:1.4375rem;line-height:1.22;font-weight:700;letter-spacing:-.025em;}
+h3{font-size:1.125rem;line-height:1.3;font-weight:650;letter-spacing:-.015em;}
+.app-header{gap:12px;}
+.topic-nav{margin:16px 0 24px;}
+.lesson-page,.sheet-section .lesson-page{gap:0;}
+.lesson-page> * + *{margin-block-start:var(--lesson-gap);}
+.lesson-page>h2+article{margin-block-start:16px;}
+.lesson-page>h2+.subheading{margin-block-start:10px;}
+.lesson-page>.subheading+article{margin-block-start:14px;}
+.lesson-page>.lesson-note{margin-block-start:20px;}
+.lesson-item{grid-template-columns:var(--fig-col) minmax(0,1fr);gap:var(--fig-gap);}
+.figure svg{width:78px;}.figure.figure-pair svg{width:100%;}
+.item-copy h3{margin-bottom:3px;}
+.item-copy>p:not(.example),.lesson-item.wide>p:not(.example),.lesson-item.formula>p:not(.example){font-size:1rem;line-height:1.45;}
+.example{font-size:.875rem;line-height:1.45;font-weight:500;margin-top:6px;}
+.lesson-item.wide,.lesson-item.formula{grid-template-columns:minmax(0,1fr);gap:6px;}
+.lesson-note{background:none;border:0;border-radius:0;padding:0;font-size:.9375rem;font-weight:400;line-height:1.5;}
+.sheet-section,.sheet-section:has(+.same-topic),.sheet-section:last-child{border:0;padding:0;margin:var(--section-gap) 0 0;}
+.sheet-section:first-child{margin-top:24px;}
+.sheet-section.same-topic{padding:0;margin-top:var(--cluster-gap);}
+.sheet-section .lesson-page>h2{margin-bottom:0;}
+.sheet-section h3.subheading{font-size:1rem;line-height:1.35;font-weight:600;color:var(--muted);margin-bottom:0;}
+.check-section{border:0;margin-top:var(--section-gap);padding:0;gap:12px;}
+.check-section>h2{font-size:1.25rem;line-height:1.3;font-weight:700;margin-bottom:0;}
+.app-header+main>.check-section:first-child{padding-top:24px;}
+.options{gap:8px;}.feedback{gap:6px;}.bottom-nav{margin-top:8px;}
+.errors-heading{border:0;margin-top:var(--cluster-gap);padding:0;}
+.results{gap:16px;}.error-item{gap:4px;}.error-item+.error-item{margin-top:4px;}
+.sequence{margin:12px 0 24px;}
+.menu-inline{border:0;padding-bottom:8px;}
+.sub-tabs button{border-bottom-color:transparent;}.sub-tabs button.on{border-bottom-color:var(--fg);}
+@media(max-width:350px){:root{--fig-col:76px;--fig-gap:10px;--lesson-gap:18px;--section-gap:28px;}.figure svg{width:68px;}.figure.figure-pair svg{width:100%;}}
+@media(min-width:700px){:root{--fig-col:100px;--fig-gap:16px;}.figure svg{width:84px;}.figure.figure-pair svg{width:100%;}}
+@media(forced-colors:active){.lesson-note{background:none;}.sub-tabs button.on{border-bottom-color:Highlight;}}
+
+/* Optical hierarchy: semantic grouping without decorative separators. */
+:root{--fig-col:80px;--fig-gap:12px;--lesson-gap:22px;--section-gap:36px;--cluster-gap:26px;--example-ink:#707070;--workspace-bg:#f5f5f5;--good-bg:#d9f1e4;--bad-bg:#fbe5e3;}
+@media(prefers-color-scheme:dark){:root{--example-ink:#aaa;--workspace-bg:#292929;--good-bg:#193d2c;--bad-bg:#482b2b;}}
+h1{font-size:1.125rem;line-height:1.35;font-weight:500;letter-spacing:-.01em;}
+h2{font-size:1.375rem;line-height:1.25;font-weight:500;letter-spacing:-.025em;}
+h3{font-size:1.0625rem;line-height:1.35;font-weight:600;letter-spacing:-.012em;}
+.app-header{gap:8px;}
+.app-header>.tabs{background:var(--workspace-bg);padding:2px;gap:2px;}
+.app-header>.tabs button{min-height:44px;font-weight:400;color:var(--muted);}
+.app-header>.tabs button.on{font-weight:600;color:var(--fg);box-shadow:none;}
+.topic-nav{margin:14px 0 22px;}
+.select-label{font-weight:500;}
+.sheet-section:first-child{margin-top:28px;}
+.lesson-page>h2+article{margin-block-start:16px;}
+.lesson-page>h2+.subheading{margin-block-start:12px;}
+.lesson-page>.subheading+article{margin-block-start:16px;}
+.lesson-page>article+article{margin-block-start:var(--lesson-gap);}
+.item-copy{gap:0;}
+.item-copy h3{margin-bottom:4px;}
+.item-copy>p:not(.example),.lesson-item.wide>p:not(.example),.lesson-item.formula>p:not(.example){font-size:1rem;line-height:1.4;font-weight:400;}
+.example{font-size:.9375rem;line-height:1.4;font-weight:400;color:var(--example-ink);margin-top:6px;}
+.lesson-item.wide>.example,.lesson-item.formula>.example{margin-top:0;}
+.figure{padding-top:2px;}.figure svg{width:78px;}.figure.figure-pair svg{width:100%;}
+.lesson-page[aria-label="Смеси с жидкостью"]{--fig-col:100px;}
+.lesson-page>.lesson-note{margin-block-start:18px;}
+.lesson-note{font-size:.9375rem;line-height:1.45;font-weight:400;color:var(--fg);}
+.key-terms{margin-top:6px;font-size:1rem;line-height:1.4;color:var(--fg);font-weight:400;}
+.sheet-section h3.subheading{font-size:1rem;font-weight:500;color:var(--fg);}
+.check-section>h2{font-size:1.25rem;font-weight:500;}
+.question{font-weight:500;}
+/* Preserve approved semantic feedback from the reviewed optical concept. */
+.option.correct,.option.incorrect{box-shadow:none;border:1px solid currentColor;font-weight:600;}
+.option:disabled:not(.correct):not(.incorrect){border-color:var(--line);color:var(--muted);}
+.feedback>p{font-size:.9375rem;}
+@media(max-width:350px){:root{--fig-col:68px;--fig-gap:10px;--lesson-gap:20px;--section-gap:32px;}.figure svg{width:66px;}.figure.figure-pair svg{width:100%;}.lesson-page[aria-label="Смеси с жидкостью"]{--fig-col:84px;}}
+@media(min-width:700px){:root{--fig-col:96px;--fig-gap:16px;}.figure svg{width:84px;}}
+@media(forced-colors:active){.app-header>.tabs button.on{outline:2px solid Highlight;}.option.correct,.option.incorrect{outline:2px solid ButtonText;outline-offset:-2px;}.example{color:CanvasText;}}
+
+/* 1.0.5: one-time mobile welcome, shared installation guide. */
+.welcome{max-width:400px;margin:0 auto;display:grid;gap:28px;padding:20px 0 8px;}
+.welcome-identity{display:grid;justify-items:center;text-align:center;gap:4px;}
+.welcome-identity img{display:block;width:64px;height:64px;margin-bottom:10px;}
+.welcome-identity h1{font-size:1.5rem;line-height:1.25;font-weight:500;letter-spacing:-.025em;overflow-wrap:anywhere;}
+.welcome-identity p{font-size:.9375rem;line-height:1.4;color:var(--muted);}
+.welcome-install{display:grid;gap:12px;}
+.welcome-install h2{font-size:1.0625rem;line-height:1.35;font-weight:500;letter-spacing:0;}
+.install-guide{display:grid;gap:14px;min-width:0;}
+.install-guide .tabs{background:var(--workspace-bg);padding:2px;}
+.install-guide .tabs button{font-weight:400;color:var(--muted);}
+.install-guide .tabs button.on{font-weight:600;color:var(--fg);box-shadow:none;outline:1px solid var(--line);outline-offset:-1px;}
+.install-guide .install-steps{gap:14px;}
+.install-guide .install-steps li{min-height:32px;gap:12px;align-items:center;font-size:1rem;line-height:1.4;}
+.install-guide .install-steps span{min-width:0;overflow-wrap:anywhere;}
+.install-guide .install-steps svg{width:24px;height:24px;}
+.welcome-start{min-height:48px;}
+@media(max-width:350px){.welcome{gap:22px;padding-top:12px;}.welcome-identity img{margin-bottom:6px;}.install-guide .install-steps{gap:10px;}}
+@media(max-height:650px){.welcome{padding-top:8px;gap:22px;}}
+@media(forced-colors:active){.install-guide .tabs button.on{outline:2px solid Highlight;}}
+
+@media(prefers-color-scheme:dark){.install-guide .tabs button.on{background:#505050;outline-color:#676767;}}
