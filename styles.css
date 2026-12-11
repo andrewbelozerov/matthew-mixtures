@@ -234,3 +234,32 @@ h3{font-size:1.0625rem;line-height:1.35;font-weight:600;letter-spacing:-.012em;}
 @media(forced-colors:active){.install-guide .tabs button.on{outline:2px solid Highlight;}}
 
 @media(prefers-color-scheme:dark){.install-guide .tabs button.on{background:#505050;outline-color:#676767;}}
+
+/* 1.0.6 canonical typography: native system stack, limited scale, rem sizing. */
+:root{--type-body:1.0625rem;--type-body-leading:1.47;--type-small:.9375rem;--type-small-leading:1.4;--type-control:1rem;--type-control-leading:1.375;--type-section:1.375rem;--type-section-leading:1.27;--type-label:.875rem;--type-label-leading:1.4;--weight-regular:400;--weight-medium:500;--weight-emphasis:600;--lesson-gap:24px;--section-gap:36px;}
+body,p,.item-copy>p:not(.example),.lesson-item.wide>p:not(.example),.lesson-item.formula>p:not(.example),.lesson-note,.key-terms,.sequence,.alloy-formula,.error-item p{font-size:var(--type-body);line-height:var(--type-body-leading);font-weight:var(--weight-regular);}
+h1,.title-row h1{font-size:var(--type-body);line-height:1.4;font-weight:var(--weight-medium);letter-spacing:-.01em;}
+h2,.check-section>h2{font-size:var(--type-section);line-height:var(--type-section-leading);font-weight:var(--weight-medium);letter-spacing:-.02em;}
+h3,.error-item h3{font-size:var(--type-body);line-height:1.4;font-weight:var(--weight-emphasis);letter-spacing:-.005em;}
+.sheet-section h3.subheading{font-size:var(--type-body);line-height:1.4;font-weight:var(--weight-medium);letter-spacing:0;}
+.example{font-size:var(--type-small);line-height:var(--type-small-leading);font-weight:var(--weight-regular);color:var(--example-ink);margin-top:4px;}
+.lesson-page>.lesson-note{margin-block-start:20px;}.item-copy h3{margin-bottom:3px;}
+.question{font-size:var(--type-body);line-height:var(--type-body-leading);font-weight:var(--weight-medium);}
+button,.select-label,.select-wrap select,.sub-tabs button,.menu-row,.address{font-size:var(--type-control);line-height:var(--type-control-leading);}
+.select-label,.select-wrap select{font-weight:var(--weight-medium);}
+button.primary{font-weight:var(--weight-medium);}
+.tabs button,.sub-tabs button,.install-guide .tabs button{font-size:var(--type-label);line-height:var(--type-label-leading);}
+.app-header>.tabs button.on,.install-guide .tabs button.on{font-weight:var(--weight-medium);}
+.option{font-size:var(--type-body);line-height:1.4;}
+.option.correct,.option.incorrect,.feedback>p{font-weight:var(--weight-emphasis);}
+.feedback>p,.fine,.status,.progress-wrap{font-size:var(--type-small);line-height:var(--type-small-leading);}
+.menu-detail .menu-detail-head h2{font-size:var(--type-body);font-weight:var(--weight-medium);line-height:1.4;}
+.wide-figure svg{width:220px;max-width:100%;}.lesson-item.wide{gap:8px;}
+.welcome-identity h1{font-size:1.5rem;font-weight:var(--weight-medium);line-height:1.25;}
+.welcome-identity p{font-size:var(--type-small);line-height:var(--type-small-leading);}
+.welcome-install h2{font-size:var(--type-body);font-weight:var(--weight-medium);line-height:1.4;}
+.install-guide .install-steps li{font-size:var(--type-control);line-height:var(--type-control-leading);}
+@media(max-width:350px){:root{--lesson-gap:22px;--section-gap:32px;}}
+
+/* Explanation is ordinary body copy, not another feedback signal. */
+.feedback>p.answer-explanation{font-size:var(--type-body);line-height:var(--type-body-leading);font-weight:var(--weight-regular);color:var(--fg);}

@@ -29,11 +29,11 @@ function Art({kind}){
  case 'filter':out=[p('M9 6 H79 L50 38 V46 H38 V38Z'),p('M16 11 L44 37 L72 11Z','var(--paper)',m,1.7),p('M25 19 H63 L44 36Z',w,'none'),...[[34,21],[44,21],[54,21],[40,27],[48,27],[44,32]].map(([x,y])=>c(x,y,2.7,a,e,.8)),drop(44,48),r(27,74,34,10,w),p('M25 63 V86 H63 V63'),p('M27 74 H61','none',b,1.5)];break;
  case 'evap':vb='0 0 136 84';out=[p('M3 49 H55 Q29 81 3 49Z',w),...[15,29,43].map(x=>p(`M${x} 41 V12 m-4 5 l4 -5 4 5`,'none',b,1.9)),arrow(60,57,16),p('M81 49 H133 Q107 81 81 49Z'),...[[97,52],[105,58],[115,52],[108,49]].map(([x,y])=>r(x,y,7,7,salt,ink,1.2,{rx:.4}))];break;
  case 'distill':{
- // Side-arm flask, continuous vapor passage and coaxial counterflow jacket.
- vb='0 0 220 128';
- const flask=[p('M15 74 H63 A24 24 0 0 1 15 74Z',w,'none'),p('M45 40 V50 A24 24 0 1 1 33 50 V22 H45 V34'),p('M15 74 H63','none',b,1.5),r(30,17,18,7,m,ink,1,{rx:1})];
- const pipe=g('translate(45 37) rotate(23)',r(26,-12,90,24,w,b,1.5,{rx:1}),p('M34 -12 V-24 M108 12 V24','none',b,4,{strokeLinecap:'butt'}),p('M34 -13 V-23 m-4 5 l4 -5 4 5 M108 24 V13 m-4 5 l4 -5 4 5','none',ink,1.2),r(1,-3,135,6,'var(--paper)','none'),p('M0 -3 H136 M0 3 H136','none',ink,1.6));
- out=[...flask,pipe,drop(170,94),r(151,116,38,8,w),p('M149 105 V126 H191 V105'),p('M151 116 H189','none',b,1.5),...[27,39,51].map(x=>p(`M${x} 122 q-4 -4 0 -8 q4 -4 0 -8`,'none',e,1.8))];break;}
+ // Compact apparatus, redrawn for the shared illustration column. Not a scaled-down wide diagram.
+ vb='0 0 100 88';
+ const flask=[p('M7 43 H37 A15 15 0 0 1 7 43Z',w,'none'),p('M17 7 V29 A15 15 0 1 0 27 29 V18 M27 12 V7'),p('M7 43 H37','none',b,1.7),r(15,3,14,5,m,ink,1.3,{rx:1})];
+ const pipe=g('translate(27 15) rotate(32)',r(9,-6.5,39,13,w,b,1.7,{rx:1}),p('M15 -6.5 V-15 m-3 4 l3 -4 3 4 M42 15 V6.5 m-3 4 l3 -4 3 4','none',b,1.7),r(0,-2.5,62,5,'var(--paper)','none'),p('M0 -2.5 H62 M0 2.5 H62','none',ink,1.7));
+ out=[...flask,pipe,p('M80 54 Q74 62 80 64 Q86 62 80 54Z',b,'none'),r(67,77,26,8,w),p('M65 68 V85 H95 V68'),p('M67 77 H93','none',b,1.7),...[14,22,30].map(x=>p(`M${x} 74 q-3 -3 0 -6 q3 -3 0 -6`,'none',e,1.7))];break;}
  default:return null;
  }
  return wrap(vb,React.Children.toArray(out));
