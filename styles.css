@@ -263,3 +263,5 @@ button.primary{font-weight:var(--weight-medium);}
 
 /* Explanation is ordinary body copy, not another feedback signal. */
 .feedback>p.answer-explanation{font-size:var(--type-body);line-height:var(--type-body-leading);font-weight:var(--weight-regular);color:var(--fg);}
+
+.bottom-nav .next{scroll-margin-bottom:max(12px,env(safe-area-inset-bottom))}

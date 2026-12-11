@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const h=React.createElement,{useState,useEffect,useRef}=React,{topics,pages,questions,drawExam,finishExam,explanation,reviewAfterError}=Lesson;
-const title='Смеси', version='1.0.13';
+const title='Смеси', version='1.0.14';
 const modes=[['review','Повторение'],['sheet','Шпаргалка'],['test','Проверка']];
 const appURL=new URL('./',document.baseURI).href;
 const icons={menu:'M4 6h16M4 12h16M4 18h16',close:'m6 6 12 12M18 6 6 18',left:'m15 18-6-6 6-6',right:'m9 18 6-6-6-6',share:'M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9',download:'M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4',copy:'M8 8h12v12H8z M16 8V4H4v12h4',qr:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M21 14v3M14 21h3m4-4v4',plus:'M4 4h16v16H4z M12 8v8M8 12h8',check:'m5 12 4 4 10-10',toggle:'M7 6h10a6 6 0 0 1 0 12H7A6 6 0 0 1 7 6z M17 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',more:'M12 5h.01M12 12h.01M12 19h.01'};
@@ -55,7 +55,19 @@ function App(){
  const reviewId=reviewOrder[page][mini[page]],key=`${page}:${reviewId}`,q=mode==='review'?questions[page][reviewId]:mode==='test'&&!finished?exam[pos]?.q:null;
  const chosen=mode==='review'?local[key]:answers[pos];const has=chosen!==undefined;
  const score=exam.filter((x,i)=>answers[i]===x.q[2]).length;const wrong=[...new Set(exam.filter((x,i)=>answers[i]!==x.q[2]).map(x=>x.p))].sort((a,b)=>a-b);
- function choose(i){if(has)return;if(mode==='review'){setLocal(a=>a[key]===undefined?({...a,[key]:i}):a);if(i!==q[2])setReviewOrder(a=>a.map((o,p)=>p===page?reviewAfterError(p,o,mini[page]):o));}else setAnswers(a=>a[pos]===undefined?({...a,[pos]:i}):a);}
+ const revealNext=useRef(false);
+ React.useLayoutEffect(()=>{
+  if(!revealNext.current)return;
+  revealNext.current=false;
+  const next=main.current?.querySelector('.bottom-nav .next');
+  if(!next)return;
+  const view=window.visualViewport;
+  const bottom=view?view.offsetTop+view.height:window.innerHeight;
+  const gap=parseFloat(getComputedStyle(next).scrollMarginBottom)||0;
+  const delta=next.getBoundingClientRect().bottom+gap-bottom;
+  if(delta>0)window.scrollBy({top:Math.ceil(delta),behavior:'instant'});
+ });
+ function choose(i){if(has)return;revealNext.current=true;if(mode==='review'){setLocal(a=>a[key]===undefined?({...a,[key]:i}):a);if(i!==q[2])setReviewOrder(a=>a.map((o,p)=>p===page?reviewAfterError(p,o,mini[page]):o));}else setAnswers(a=>a[pos]===undefined?({...a,[pos]:i}):a);}
  function nextMini(){if(mini[page]<questions[page].length-1)setMini(a=>a.map((n,i)=>i===page?n+1:n));else{setReviewOrder(a=>a.map((o,p)=>p===page?questions[p].map((_,i)=>i):o));setLocal(a=>{const o={...a};questions[page].forEach((_,i)=>delete o[`${page}:${i}`]);return o;});setMini(a=>a.map((n,i)=>i===page?0:n));}}
  const header=h('header',{className:'app-header'},h('div',{className:'title-row'},h('h1',null,title),btn(h(Icon,{name:menu?'close':'menu'}),()=>setMenu(m=>m?'':'root'),{className:'menu-trigger',ref:menuTrigger,'aria-label':menu?'Закрыть меню':'Меню','aria-controls':menu?'app-menu':undefined,'aria-expanded':Boolean(menu)})),menu&&h(Menu,{close:()=>setMenu(''),screen:menu,setScreen:setMenu,installPrompt:prompt,clearPrompt:()=>setPrompt(null),installed,anchor:menuTrigger}),h(Tabs,{items:modes,value:mode,onChange:changeMode,label:'Режим'}));
  const nav=mode==='review'?h('div',{className:'topic-nav'},h('div',{className:'select-wrap'},h('span',{className:'select-label','aria-hidden':true},topics[pages[page].topic]),h('select',{'aria-label':'Тема',value:String(pages[page].topic),onChange:e=>goPage(Number(e.target.value))},topics.map((t,i)=>h('option',{key:i,value:String(i)},t))),h('svg',{viewBox:'0 0 24 24',width:18,height:18,'aria-hidden':true},h('path',{d:'m6 9 6 6 6-6',fill:'none',stroke:'currentColor',strokeWidth:1.7,strokeLinecap:'round'}))),page>=3&&h(Tabs,{items:[[3,'Твёрдые смеси'],[4,'Смеси с жидкостью']],value:page,onChange:goPage,className:'sub-tabs',label:'Группа методов'})):null;
