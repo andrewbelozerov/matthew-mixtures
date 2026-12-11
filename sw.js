@@ -1,0 +1,7 @@
+/* Matthew EDU Mixtures: d9b6dcdd27f20c68 */
+const PREFIX='matthew-edu-mixtures-'+self.registration.scope+'-';
+const CACHE=PREFIX+'d9b6dcdd27f20c68';
+const FILES=["./","./app.js","./assets/apple-touch-icon.png","./assets/favicon.ico","./assets/favicon.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/icon-maskable.svg","./assets/icon-rounded.svg","./assets/icon.svg","./assets/logo-wordmark.png","./assets/logo-wordmark.svg","./assets/maskable-192.png","./assets/maskable-512.png","./data.js","./figures.js","./index.html","./manifest.webmanifest","./styles.css","./vendor/LICENSE-QR.txt","./vendor/LICENSE-React.txt","./vendor/qr.js","./vendor/react-runtime.js"];
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;const u=new URL(r.url);if(r.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(CACHE);return await c.match('./index.html')||fetch(r)})());return;}e.respondWith((async()=>{const c=await caches.open(CACHE);const hit=await c.match(r);if(hit)return hit;return fetch(r)})())});
