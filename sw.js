@@ -1,6 +1,6 @@
-/* Matthew EDU Mixtures: d5fc3cdfbf5db1fd */
+/* Matthew EDU Mixtures: 181e3a9d3340d059 */
 const PREFIX='matthew-edu-mixtures-'+self.registration.scope+'-';
-const CACHE=PREFIX+'d5fc3cdfbf5db1fd';
+const CACHE=PREFIX+'181e3a9d3340d059';
 const FILES=["./","./app.js","./assets/apple-touch-icon.png","./assets/favicon.ico","./assets/favicon.svg","./assets/icon-192.png","./assets/icon-512.png","./assets/icon-maskable.svg","./assets/icon-rounded.svg","./assets/icon.svg","./assets/logo-wordmark.png","./assets/logo-wordmark.svg","./assets/maskable-192.png","./assets/maskable-512.png","./data.js","./figures.js","./index.html","./manifest.webmanifest","./styles.css","./vendor/LICENSE-QR.txt","./vendor/LICENSE-React.txt","./vendor/qr.js","./vendor/react-runtime.js"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(FILES);await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));

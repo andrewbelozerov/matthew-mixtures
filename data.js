@@ -127,6 +127,9 @@ const pages=[
   ]
  }
 ];
+const recallCues=[[["Одно вещество.","Кислород, железо."],["Несколько веществ.","Воздух, молоко."]],[["Вещества неразличимы даже под микроскопом.","Раствор сахара."],["Вещества различимы глазом или под микроскопом.","Вода с маслом, почва."]],[["Азот + кислород + другие газы.","Воздух."],["Вода + растворённые соли.","Морская вода."],["Песок + гравий.",""],["Смесь сплавленных металлов.",""]],[["Магнит: одно вещество притягивается, другое — нет.","Железная стружка и песок."],["Мелкие частицы — через сито.\nКрупные — на сите.","Песок и гравий."]],[["Нерастворённые частицы.\nПлотнее жидкости → на дно.\nЖидкость сливают.","Песок и вода."],["Не растворяется.\nПлотность меньше, чем у жидкости.","Жир в бульоне."],["Осадок — частицы на фильтре.\nФильтрат — прошедшая жидкость.\nРастворённые вещества проходят.",""],["Жидкость → пар.\nРастворённое твёрдое вещество остаётся.","Соль из морской воды."],["Разные температуры кипения.\nНагрев → пар.\nОхлаждение пара → жидкость (конденсация).","Вода из раствора соли."]]];
+const recallNotes=["Свойства веществ сохраняются.\nСоотношение веществ → свойства смеси.\nРазделение — по различию физических свойств.","Растворение ≠ исчезновение вещества.\nПрозрачность ≠ чистота.",null,null,null];
+const recallPages=pages.map((page,p)=>({...page,items:page.items.map((item,i)=>[item[0],item[1],...recallCues[p][i]]),note:recallNotes[p]??undefined}));
 const questions=[
  [
   [
@@ -1505,5 +1508,5 @@ function reviewAfterError(p,order,pos){
  if(at<0||at<=pos+3)return order;const next=order.slice();const [id]=next.splice(at,1);next.splice(Math.min(pos+3,next.length),0,id);return next;
 }
 function explanation(q,chosen){return q[5]?.[q[1][chosen]]||q[3];}
-const lessonData={topics,pages,questions,strata,targets,makeExam,drawExam,finishExam,explanation,reviewAfterError};
+const lessonData={topics,pages,recallPages,questions,strata,targets,makeExam,drawExam,finishExam,explanation,reviewAfterError};
 if(typeof module!=='undefined'&&module.exports)module.exports=lessonData;else window.Lesson=lessonData;
