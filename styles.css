@@ -73,7 +73,7 @@ h3{font-size:1.125rem;line-height:1.28;}
 .menu-root .menu-row{min-height:44px;padding:6px 8px;gap:12px;border-radius:8px;}
 .menu-root .menu-row svg:last-child{margin-right:6px;}
 .menu-root .menu-footer{padding:4px 8px 8px 0;margin:0;}
-.menu-root .menu-footer img{width:66px;opacity:.88;}
+.menu-root .menu-footer img{width:104px;opacity:1;}
 .menu-detail{padding-bottom:12px;}
 .menu-detail-body{gap:12px;}
 .menu-detail .install-steps{gap:8px;}
