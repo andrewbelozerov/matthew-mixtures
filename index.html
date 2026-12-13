@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Смеси">
-<meta name="application-version" content="1.0.28">
+<meta name="application-version" content="1.0.32">
 <meta name="description" content="Тренажёр по естествознанию: вещества и смеси.">
 <title>Смеси</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"><link rel="alternate icon" href="./assets/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
@@ -15,7 +15,7 @@ const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.p
 let device=ios?'iPhone':'Android',promptEvent;
 const lang=document.documentElement.lang.slice(0,2);
 const t={
- ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажмите «Поделиться».','Выберите «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить».','В Chrome откройте меню ⋮.','Выберите «Добавить на главный экран» или «Установить приложение».','Подтвердите установку.'],
+ ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажми «Поделиться».','Выбери «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включи его. Нажми «Добавить».','В Chrome открой меню ⋮.','Выбери «Добавить на главный экран» или «Установить приложение».','Подтверди установку.'],
  uk:['Встановлення на телефон','Продовжити в браузері','Встановити','У Safari натисніть «Поділитися».','Виберіть «На початковий екран».','Увімкніть «Відкривати як вебзастосунок», якщо доступно. Натисніть «Додати».','У Chrome відкрийте меню ⋮.','Виберіть «Додати на головний екран» або «Встановити застосунок».','Підтвердьте встановлення.'],
  ka:['ტელეფონზე დაყენება','ბრაუზერში გაგრძელება','დაყენება','Safari-ში დააჭირეთ „გაზიარებას“.','აირჩიეთ „მთავარ ეკრანზე დამატება“.','თუ შესაძლებელია, ჩართეთ ვებაპად გახსნა და დააჭირეთ „დამატებას“.','Chrome-ში გახსენით მენიუ ⋮.','აირჩიეთ მთავარ ეკრანზე დამატება ან აპის დაყენება.','დაადასტურეთ დაყენება.']
 };

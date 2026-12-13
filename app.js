@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const h=React.createElement,{useState,useEffect,useRef}=React,{topics,pages,reference,questions,drawExam,finishExam,explanation,reviewAfterError}=Lesson;
-const title='Смеси', version='1.0.28';
+const title='Смеси', version='1.0.32';
 const modes=[['review','Теория'],['sheet','Конспект'],['test','Практика']];
 const appURL=new URL('./',document.baseURI).href;
 const icons={menu:'M4 6h16M4 12h16M4 18h16',close:'m6 6 12 12M18 6 6 18',left:'m15 18-6-6 6-6',right:'m9 18 6-6-6-6',share:'M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9',download:'M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4',copy:'M8 8h12v12H8z M16 8V4H4v12h4',qr:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M21 14v3M14 21h3m4-4v4',plus:'M4 4h16v16H4z M12 8v8M8 12h8',check:'m5 12 4 4 10-10',toggle:'M7 6h10a6 6 0 0 1 0 12H7A6 6 0 0 1 7 6z M17 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',more:'M12 5h.01M12 12h.01M12 19h.01'};
@@ -10,8 +10,19 @@ const btn=(label,fn,props={})=>h('button',{type:'button',onClick:fn,...props},la
 const ib=(name,label,fn)=>btn(h(Icon,{name}),fn,{className:'icon-button','aria-label':label});
 function Tabs({items,value,onChange,className='',label}){return h('div',{className:'tabs '+className,role:'group','aria-label':label},items.map(([v,t])=>btn(t,()=>onChange(v),{key:v,'aria-pressed':v===value,className:v===value?'on':''})));}
 const textLines=value=>value.split('\n').map((line,i)=>h(React.Fragment,{key:i},i>0&&h('br'),line));
-function LessonItem({item,method=false,type=false,children=null}){const [sourceKind,name,body,example]=item;const kind=name==='Твёрдое + жидкость'?'dissolve':sourceKind;return h('article',{className:'lesson-item '+(kind==='alloy'?'formula':type?'classification-type':'')},kind==='alloy'?h(React.Fragment,null,h('h3',null,name),h('p',null,textLines(body)),kind==='alloy'?h('div',{className:'alloy-formula'},h('span',null,'Медь'),h('span',{'aria-hidden':true},'+'),h('span',null,'Олово'),h('span',{'aria-hidden':true},'→'),h('strong',null,'Бронза')):null,example&&h('p',{className:kind==='filter'&&!type?'key-terms':'example'},example)):h(React.Fragment,null,h('div',{className:'figure '+(['settle','float','evap','dissolve','distill'].includes(kind)?'figure-pair':'')},h(Art,{kind})),h('div',{className:'item-copy'},h('h3',null,name),method?h(React.Fragment,null,h('p',null,h('span',{className:'muted'},'Когда: '),body),h('p',null,h('span',{className:'muted'},'Итог: '),example)):h(React.Fragment,null,body&&h('p',null,textLines(body)),example&&h('p',{className:kind==='filter'&&!type?'key-terms':'example'},example),children))));}
-function LessonPage({p}){const page=pages[p];return h('section',{className:'lesson-page','aria-label':page.group||topics[page.topic]},page.items.map(item=>h(LessonItem,{key:item[0],item})),page.note&&h('p',{className:'lesson-note'},textLines(page.note)));}
+function LessonItem({item,method=false,type=false,children=null}){const [sourceKind,name,body,example,detail]=item;const kind=name==='Твёрдое + жидкость'?'dissolve':sourceKind;return h('article',{className:'lesson-item '+(type?'classification-type':'')},h(React.Fragment,null,h('div',{className:'figure '+(['settle','float','evap','dissolve','distill'].includes(kind)?'figure-pair':'')},h(Art,{kind})),h('div',{className:'item-copy'},h('h3',null,name),method?h(React.Fragment,null,h('p',null,h('span',{className:'muted'},'Когда: '),body),h('p',null,h('span',{className:'muted'},'Итог: '),example)):h(React.Fragment,null,body&&h('p',null,textLines(body)),detail&&h('p',null,detail),example&&h('p',{className:'example'},example),children))));}
+function SeparationMethod({item}){
+ const [kind,name,body,example,lines]=item;
+ const paired=['settle','float','evap','distill'].includes(kind);
+ return h('article',{className:'separation-method'},
+   h('div',{className:'lesson-item'},
+     h('div',{className:paired?'figure figure-pair':'figure'},h(Art,{kind})),
+     h('div',{className:'item-copy'},h('h3',null,name),h('p',null,body))),
+   h('div',{className:'method-terms'},lines.map(([term,meaning])=>
+     h('p',{key:term},h('strong',null,term),' ',meaning))),
+   h('p',{className:'example'},example));
+}
+function LessonPage({p}){const page=pages[p];return h('section',{className:'lesson-page','aria-label':page.group||topics[page.topic]},page.items.map(item=>h(page.layout==='methods'?SeparationMethod:LessonItem,{key:item[0],item})),page.note&&h('p',{className:'lesson-note'},textLines(page.note)));}
 function ReferenceSheet(){
  const rows=items=>items.map(item=>h(LessonItem,{key:item[0],item,type:true}));
  const section=(title,...children)=>h('section',{className:'sheet-section'},h('div',{className:'lesson-page'},h('h2',null,title),...children));
@@ -22,7 +33,7 @@ function ReferenceSheet(){
   section('Какие бывают смеси',...rows(reference.types.slice(0,2)),h(LessonItem,{item:reference.types[2],type:true},h('div',{className:'recall-alloy'},h('p',{className:'example'},reference.alloy[0]),h('p',null,reference.alloy[1])))),
   section('Как разделить',...rows(reference.methods),note(reference.methodNote)));
 }
-function QR({url}){try{const q=new QRCode(-1,0);q.addData(url);q.make();const n=q.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;return h('svg',{className:'qr',viewBox:`0 0 ${n+8} ${n+8}`,role:'img','aria-label':'QR-код ссылки на приложение',shapeRendering:'crispEdges'},h('rect',{width:n+8,height:n+8,fill:'#fff'}),h('path',{d:path,fill:'#000'}));}catch{return h('p',{role:'status'},'QR-код недоступен. Скопируйте адрес.');}}
+function QR({url}){try{const q=new QRCode(-1,0);q.addData(url);q.make();const n=q.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;return h('svg',{className:'qr',viewBox:`0 0 ${n+8} ${n+8}`,role:'img','aria-label':'QR-код ссылки на приложение',shapeRendering:'crispEdges'},h('rect',{width:n+8,height:n+8,fill:'#fff'}),h('path',{d:path,fill:'#000'}));}catch{return h('p',{role:'status'},'QR-код недоступен. Скопируй адрес.');}}
 const welcomeKey='matthew.edu.mixtures.welcome.seen';
 const isIOS=()=>/iPhone|iPad|iPod/i.test([navigator.userAgent,navigator.platform,navigator.userAgentData?.platform].join(' '))||(/Mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1)||/iOS/i.test(navigator.userAgentData?.platform||'');
 const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -70,12 +81,12 @@ function Menu({close,screen,setScreen,installPrompt,clearPrompt,installed,anchor
  },[]);
  React.useLayoutEffect(()=>{ref.current.scrollTop=0;ref.current.querySelector('button')?.focus({preventScroll:true});},[screen]);
  useEffect(()=>{setStatus('');setShowAddress(false);setShowQR(false);},[screen]);
- async function copy(){try{await navigator.clipboard.writeText(appURL);setStatus('Ссылка скопирована.');}catch{setShowAddress(true);setStatus('Выделите адрес и скопируйте его.');}}
+ async function copy(){try{await navigator.clipboard.writeText(appURL);setStatus('Ссылка скопирована.');}catch{setShowAddress(true);setStatus('Выдели адрес и скопируй его.');}}
  async function share(){if(navigator.share){try{await navigator.share({title,url:appURL});}catch(e){if(e.name!=='AbortError')await copy();}}else await copy();}
  const head=screen==='root'?null:h('header',{className:'menu-detail-head'},ib('left','Назад',()=>setScreen('root')),h('h2',null,screen==='share'?'Поделиться':'Установка'));
  const menuRow=(name,txt,fn)=>btn([h(Icon,{key:'i',name}),h('span',{key:'t'},txt),h(Icon,{key:'r',name:'right'})],fn,{className:'menu-row'});
  return h(React.Fragment,null,h('div',{className:'menu-dismiss-layer','aria-hidden':true,onClick:dismiss}),h('section',{ref,id:'app-menu',className:'menu-popover '+(screen==='root'?'menu-root':'menu-detail'),'aria-label':screen==='root'?'Меню':screen==='share'?'Поделиться':'Установка'},head,
- screen==='root'?h(React.Fragment,null,menuRow('share','Поделиться',()=>setScreen('share')),!installed&&menuRow('download','Как установить',()=>setScreen('install')),h('footer',{className:'menu-footer'},h('img',{src:'./assets/logo-wordmark.svg',alt:'Matthew EDU'}))):screen==='share'?h('div',{className:'menu-detail-body'},btn([h(Icon,{key:'i',name:'share'}),'Отправить ссылку'],share,{className:'primary full'}),h('div',{className:'split'},btn([h(Icon,{key:'i',name:'copy'}),'Копировать'],copy,{className:'outline'}),btn([h(Icon,{key:'i',name:'qr'}),'QR-код'],()=>setShowQR(!showQR),{className:'outline','aria-expanded':showQR})),showQR&&h(QR,{url:appURL}),btn(showAddress?'Скрыть адрес':'Показать адрес',()=>setShowAddress(!showAddress),{className:'ghost full','aria-expanded':showAddress}),showAddress&&h('input',{className:'address',readOnly:true,value:appURL,'aria-label':'Адрес приложения',onFocus:e=>e.target.select()}),status&&h('p',{className:'status',role:'status'},status)):h('div',{className:'menu-detail-body'},h(InstallGuide,{installPrompt,clearPrompt,installed}),!installed&&h('p',{className:'muted fine'},'Первый раз открой с новой иконки при включённом интернете.')),status&&h('p',{role:'status'},status)));
+ screen==='root'?h(React.Fragment,null,menuRow('share','Поделиться',()=>setScreen('share')),!installed&&menuRow('download','Как установить',()=>setScreen('install')),h('footer',{className:'menu-footer'},h('img',{src:'./assets/logo-wordmark.svg',alt:'Matthew EDU'}))):screen==='share'?h('div',{className:'menu-detail-body'},btn([h(Icon,{key:'i',name:'share'}),'Отправить ссылку'],share,{className:'primary full'}),h('div',{className:'split'},btn([h(Icon,{key:'i',name:'copy'}),'Копировать'],copy,{className:'outline'}),btn([h(Icon,{key:'i',name:'qr'}),'QR-код'],()=>setShowQR(!showQR),{className:'outline','aria-expanded':showQR})),showQR&&h(QR,{url:appURL}),btn(showAddress?'Скрыть адрес':'Показать адрес',()=>setShowAddress(!showAddress),{className:'ghost full','aria-expanded':showAddress}),showAddress&&h('input',{className:'address',readOnly:true,value:appURL,'aria-label':'Адрес приложения',onFocus:e=>e.target.select()}),status&&h('p',{className:'status',role:'status'},status)):h('div',{className:'menu-detail-body'},h(InstallGuide,{installPrompt,clearPrompt,installed}),!installed&&h('p',{className:'muted fine'},'После установки открой приложение по значку на экране, пока есть интернет.')),status&&h('p',{role:'status'},status)));
 }
 function App(){
  const [mode,setMode]=useState('review'),[page,setPage]=useState(0),[mini,setMini]=useState([0,0,0,0,0]),[local,setLocal]=useState({}),[exam,setExam]=useState([]),[pos,setPos]=useState(0),[answers,setAnswers]=useState({}),[finished,setFinished]=useState(false),[menu,setMenu]=useState(''),[prompt,setPrompt]=useState(null),[installed,setInstalled]=useState(isStandalone),[welcome,setWelcome]=useState(shouldWelcome);

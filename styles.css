@@ -299,3 +299,6 @@ button.primary{font-weight:var(--weight-medium);}
 .menu-popover{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.16),0 2px 5px rgba(0,0,0,.06);}
 @media(prefers-color-scheme:dark){.menu-dismiss-layer{background:rgba(0,0,0,.32);}.menu-popover{background:#303030;border-color:#595959;box-shadow:0 8px 24px rgba(0,0,0,.40);}}
 @media(forced-colors:active){.menu-popover{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none;}.menu-dismiss-layer{background:transparent;}}
+.separation-method .method-terms{margin-top:12px}
+.separation-method .method-terms p+p,.separation-method>p.example{margin-top:6px}
+.separation-method strong{font-weight:600}
