@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const h=React.createElement,{useState,useEffect,useRef}=React,{topics,pages,reference,questions,drawExam,finishExam,explanation,reviewAfterError}=Lesson;
-const title='Смеси', version='1.0.27';
+const title='Смеси', version='1.0.28';
 const modes=[['review','Теория'],['sheet','Конспект'],['test','Практика']];
 const appURL=new URL('./',document.baseURI).href;
 const icons={menu:'M4 6h16M4 12h16M4 18h16',close:'m6 6 12 12M18 6 6 18',left:'m15 18-6-6 6-6',right:'m9 18 6-6-6-6',share:'M12 15V3m-4 4 4-4 4 4M5 11v9h14v-9',download:'M12 3v12m-4-4 4 4 4-4M4 17v4h16v-4',copy:'M8 8h12v12H8z M16 8V4H4v12h4',qr:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M21 14v3M14 21h3m4-4v4',plus:'M4 4h16v16H4z M12 8v8M8 12h8',check:'m5 12 4 4 10-10',toggle:'M7 6h10a6 6 0 0 1 0 12H7A6 6 0 0 1 7 6z M17 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',more:'M12 5h.01M12 12h.01M12 19h.01'};
@@ -35,9 +35,7 @@ function InstallGuide({installPrompt,clearPrompt,installed}){
  const steps=device==='ios'?[['share','Нажми «Поделиться»'],['plus','Выбери «На экран „Домой“»'],['check','Если есть, включи «Открывать как веб-приложение». Нажми «Добавить»']]:[['more','Открой меню Chrome'],['download','Выбери «Установить и создать ярлык» или «Добавить на главный экран»'],['check','Нажми «Установить» и подтверди']];
  return installed?null:h('div',{className:'install-guide'},h(Tabs,{items:[['android','Android'],['ios','iPhone']],value:device,onChange:setDevice,label:'Устройство'}),device==='android'&&installPrompt&&btn('Установить приложение',install,{className:'outline full',disabled:busy}),h('ol',{className:'install-steps'},steps.map(([ic,t])=>h('li',{key:ic},h(Icon,{name:ic}),h('span',null,t)))));
 }
-function Welcome({onStart,installPrompt,clearPrompt,installed}){
- return h('main',{className:'welcome'},h('header',{className:'welcome-identity'},h('img',{src:'./assets/icon-rounded.svg',alt:'',width:64,height:64}),h('h1',null,title),h('p',null,'Подготовка к контрольной')),h('section',{className:'welcome-install','aria-labelledby':'welcome-install-heading'},h('h2',{id:'welcome-install-heading'},'Установка на телефон'),h(InstallGuide,{installPrompt,clearPrompt,installed})),btn('Начать',onStart,{className:'primary full welcome-start'}));
-}
+function Welcome({onStart}){return h('m-install',{ref:el=>{if(el)el.proceed=onStart}})}
 function Menu({close,screen,setScreen,installPrompt,clearPrompt,installed,anchor}){
  const [status,setStatus]=useState(''),[showAddress,setShowAddress]=useState(false),[showQR,setShowQR]=useState(false);const ref=useRef(null);
  const dismiss=()=>{close();anchor.current?.focus({preventScroll:true});};

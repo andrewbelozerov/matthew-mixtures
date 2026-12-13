@@ -3,10 +3,39 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#212121" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Смеси">
-<meta name="application-version" content="1.0.27">
+<meta name="application-version" content="1.0.28">
 <meta name="description" content="Тренажёр по естествознанию: вещества и смеси.">
 <title>Смеси</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="./assets/favicon.svg"><link rel="alternate icon" href="./assets/favicon.ico" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css">
 <script defer src="./vendor/react-runtime.js"></script><script defer src="./vendor/qr.js"></script><script defer src="./data.js"></script><script defer src="./figures.js"></script><script defer src="./app.js"></script>
-</head><body><div id="root"></div><noscript>Для работы тренажёра необходимо включить JavaScript.</noscript></body></html>
+<script>(()=>{
+const [title,sub,icon]=["Смеси", "Подготовка к контрольной", "./assets/apple-touch-icon.png"];
+const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let device=ios?'iPhone':'Android',promptEvent;
+const lang=document.documentElement.lang.slice(0,2);
+const t={
+ ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажмите «Поделиться».','Выберите «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить».','В Chrome откройте меню ⋮.','Выберите «Добавить на главный экран» или «Установить приложение».','Подтвердите установку.'],
+ uk:['Встановлення на телефон','Продовжити в браузері','Встановити','У Safari натисніть «Поділитися».','Виберіть «На початковий екран».','Увімкніть «Відкривати як вебзастосунок», якщо доступно. Натисніть «Додати».','У Chrome відкрийте меню ⋮.','Виберіть «Додати на головний екран» або «Встановити застосунок».','Підтвердьте встановлення.'],
+ ka:['ტელეფონზე დაყენება','ბრაუზერში გაგრძელება','დაყენება','Safari-ში დააჭირეთ „გაზიარებას“.','აირჩიეთ „მთავარ ეკრანზე დამატება“.','თუ შესაძლებელია, ჩართეთ ვებაპად გახსნა და დააჭირეთ „დამატებას“.','Chrome-ში გახსენით მენიუ ⋮.','აირჩიეთ მთავარ ეკრანზე დამატება ან აპის დაყენება.','დაადასტურეთ დაყენება.']
+};
+addEventListener('beforeinstallprompt',e=>{promptEvent=e;document.querySelector('m-install')?.sync()});
+class Install extends HTMLElement{
+ connectedCallback(){
+ if(this.shadowRoot)return;
+ const l=this.getAttribute('locale')||lang,a=t[l]||t.ru,r=this.attachShadow({mode:'open'});
+ r.innerHTML=`<style>
+ :host{display:block;width:100%;background:var(--bg);--bg:#fff;--fg:#0d0d0d;--mut:#5d5d5d;--soft:#f3f3f3;color:var(--fg);font:400 1rem/1.42 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+ @media(prefers-color-scheme:dark){:host{--bg:#212121;--fg:#fff;--soft:#303030;--mut:#b4b4b4}}
+ *{box-sizing:border-box;min-width:0}main{margin:auto;max-width:440px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:safe center;padding:max(22px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom))}
+ header{display:flex;gap:16px;align-items:center;margin-bottom:30px}img{width:60px;border-radius:22%;flex:none}h1,h2,p{margin:0}h1{font-size:1.375rem;line-height:1.25;letter-spacing:-.035em;font-weight:600}p{font-size:.875rem;color:var(--mut);margin-top:4px}h2{font-size:1.0625rem;letter-spacing:-.025em;margin-bottom:12px;font-weight:600}div.tabs{display:flex;background:var(--soft);border-radius:26px;padding:4px;flex-wrap:wrap}button{cursor:pointer;min-height:44px;color:inherit;font:inherit;border:0;background:none;border-radius:26px;padding:8px 12px}button:focus-visible{outline:2px solid currentColor;outline-offset:3px}.tabs button{flex:1 1 max-content;font-size:.9375rem}[aria-pressed=true]{background:var(--bg);font-weight:500;box-shadow:0 1px 3px #0001}ol{margin:4px 0 26px;padding:0;list-style:none;counter-reset:n}li{display:flex;gap:12px;margin-top:12px;font-size:.9375rem}li:before{counter-increment:n;content:counter(n);background:var(--soft);min-width:1.45rem;height:1.45rem;text-align:center;font-size:.8125rem;line-height:1.45rem;border-radius:50%;font-weight:500}main>button{min-height:48px;font-weight:500}#native,#native[hidden]+button{background:var(--fg);color:var(--bg);outline-color:var(--fg)}button:active{opacity:.7}
+ </style><main><header><img src="${icon}" alt=""><div><h1>${title}</h1><p>${l==='uk'?'6 клас · 2026/27':l==='ka'?'მე-6 კლასი · 2026/27':sub}</p></div></header><h2>${a[0]}</h2><div class="tabs"><button>iPhone</button><button>Android</button></div><ol aria-live="polite"></ol><button id="native" hidden>${a[2]}</button><button id="go">${a[1]}</button></main>`;
+ const tabs=r.querySelectorAll('.tabs button'),native=r.querySelector('#native');
+ this.sync=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(device===b.textContent)));let start=device==='iPhone'?3:6;r.querySelector('ol').innerHTML=a.slice(start,start+3).map(x=>'<li>'+x+'</li>').join('');native.hidden=!(device==='Android'&&promptEvent)};
+ tabs.forEach(b=>b.onclick=()=>{device=b.textContent;this.sync()});this.sync();
+ native.onclick=async()=>{let e=promptEvent;if(!e)return;promptEvent=null;try{await e.prompt();await e.userChoice}catch{}finally{this.sync()}};
+ r.querySelector('#go').onclick=()=>this.proceed?.()
+ }}
+customElements.define('m-install',Install)
+})();
+</script></head><body><div id="root"></div><noscript>Для работы тренажёра необходимо включить JavaScript.</noscript></body></html>
